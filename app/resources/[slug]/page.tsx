@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { absUrl } from "@/lib/url";
+import { articleSchema } from "@/lib/schema";
 import { articles, getArticle } from "@/content/resources";
 import { getService } from "@/content/services";
-import { site } from "@/content/site";
 import { Section } from "@/components/site/section";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { CtaBand } from "@/components/site/cta-band";
@@ -31,20 +30,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Guides & Resources", path: "/resources" }, { name: article.title, path: `/resources/${article.slug}` }]} />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: article.title,
-          description: article.description,
-          datePublished: article.published,
-          dateModified: article.updated,
-          mainEntityOfPage: absUrl(`/resources/${article.slug}`),
-          author: { "@type": "Organization", name: site.name, url: absUrl("/") },
-          publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/images/site/logo-full.jpg` } },
-          image: `${site.url}/og-image.jpg`,
-        }}
-      />
+      <JsonLd data={articleSchema(article, service)} />
       <header className="border-b border-line-soft pt-32 sm:pt-40">
         <div className="container-x max-w-3xl pb-14">
           <Link href="/resources" className="text-sm text-muted hover:text-amber">← Guides &amp; resources</Link>

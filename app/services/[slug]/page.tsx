@@ -5,7 +5,8 @@ import { Check, MapPin } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { getService, services, visibleItems } from "@/content/services";
 import { site } from "@/content/site";
-import { absUrl } from "@/lib/url";
+import { serviceSchema } from "@/lib/schema";
+import { images } from "@/content/images";
 import { articles } from "@/content/resources";
 import { BreadcrumbJsonLd } from "@/components/site/breadcrumb-json-ld";
 import { PageHero } from "@/components/site/page-hero";
@@ -41,17 +42,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: service.title,
-          description: service.metaDescription,
-          url: absUrl(service.href),
-          provider: { "@id": `${site.url}/#business` },
-          areaServed: [{ "@type": "City", name: "Johannesburg" }, { "@type": "Country", name: "South Africa" }],
-        }}
-      />
+      <JsonLd data={serviceSchema(service, `${site.url}${images[service.image].src}`)} />
       <BreadcrumbJsonLd items={[{ name: "Services", path: "/services" }, { name: service.title, path: service.href }]} />
       {service.faqs && (
         <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: service.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />

@@ -1,6 +1,8 @@
 import { site } from "@/content/site";
 import { absUrl } from "@/lib/url";
-import { services } from "@/content/services";
+import { services, type Service } from "@/content/services";
+import { mapsLink } from "@/content/site";
+import type { Article } from "@/content/resources";
 import type { Artist, Track } from "@/content/types";
 
 /**
@@ -19,6 +21,8 @@ export function localBusinessSchema() {
     logo: `${site.url}/images/site/logo-full.jpg`,
     telephone: site.phone.e164,
     email: site.email,
+    hasMap: mapsLink,
+    isAccessibleForFree: false,
     address: {
       "@type": "PostalAddress",
       streetAddress: `${site.address.street}, ${site.address.suburb}`,
@@ -34,7 +38,7 @@ export function localBusinessSchema() {
       itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, url: absUrl(s.href) } })),
     },
     ...(site.socials.length > 0 && { sameAs: site.socials.map((s) => s.href) }),
-    contactPoint: [{ "@type": "ContactPoint", telephone: site.phone.e164, email: site.email, contactType: "customer service", areaServed: "ZA" }],
+    contactPoint: [{ "@type": "ContactPoint", telephone: site.phone.e164, email: site.email, contactType: "customer service", areaServed: "ZA", availableLanguage: ["English"] }],
   };
   const website = {
     "@type": "WebSite",
@@ -84,5 +88,102 @@ export function artistsSchema(artists: Artist[], tracks: Track[]) {
     url: absUrl("/artists"),
     isPartOf: { "@id": `${site.url}/#website` },
     mainEntity: { "@type": "ItemList", itemListElement: items },
+  };
+}
+
+const areaServed = [{ "@type": "City", name: "Johannesburg" }, { "@type": "AdministrativeArea", name: "Gauteng" }, { "@type": "Country", name: "South Africa" }];
+
+/**
+ * One service page: a WebPage that is about a Service offered by the studio. The Service carries a stable @id, a service type,
+ * its page and image, and the audience areas. No prices, ratings or turnaround times are asserted.
+ */
+export function serviceSchema(service: Service, imageUrl?: string) {
+  const pageUrl = absUrl(service.href);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: service.metaTitle,
+        description: service.metaDescription,
+        inLanguage: "en-ZA",
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${pageUrl}#service` },
+        ...(imageUrl && { primaryImageOfPage: { "@type": "ImageObject", url: imageUrl } }),
+      },
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: service.title,
+        serviceType: service.title,
+        description: service.metaDescription,
+        url: pageUrl,
+        mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+        provider: { "@id": `${site.url}/#business` },
+        areaServed,
+        ...(imageUrl && { image: imageUrl }),
+        ...(service.audience && service.audience.length > 0 && { audience: service.audience.map((a) => ({ "@type": "Audience", audienceType: a })) }),
+      },
+    ],
+  };
+}
+
+/** The /services hub as a CollectionPage listing every service page. */
+export function servicesHubSchema() {
+  const list = services.filter((s) => s.href.startsWith("/services/"));
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${absUrl("/services")}#webpage`,
+    name: "Recording Studio Services",
+    url: absUrl("/services"),
+    inLanguage: "en-ZA",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#business` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: list.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: absUrl(s.href), name: s.title })),
+    },
+  };
+}
+
+/** Guide articles: linked to the studio as author and publisher, and to the service the guide supports. */
+export function articleSchema(article: Article, service?: Service) {
+  const url = absUrl(`/resources/${article.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.description,
+    datePublished: article.published,
+    dateModified: article.updated,
+    inLanguage: "en-ZA",
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    isPartOf: { "@id": `${site.url}/#website` },
+    author: { "@id": `${site.url}/#business` },
+    publisher: { "@id": `${site.url}/#business` },
+    image: `${site.url}/og-image.jpg`,
+    ...(service && { about: { "@type": "Service", name: service.title, url: absUrl(service.href) } }),
+  };
+}
+
+/** Resource hub as a CollectionPage of guides. */
+export function resourcesHubSchema(items: Article[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${absUrl("/resources")}#webpage`,
+    name: "Guides & Resources",
+    url: absUrl("/resources"),
+    inLanguage: "en-ZA",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#business` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: items.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: absUrl(`/resources/${a.slug}`), name: a.title })),
+    },
   };
 }

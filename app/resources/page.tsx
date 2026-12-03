@@ -6,6 +6,8 @@ import { getService } from "@/content/services";
 import { PageHero } from "@/components/site/page-hero";
 import { Section } from "@/components/site/section";
 import { CtaBand } from "@/components/site/cta-band";
+import { JsonLd } from "@/components/site/json-ld";
+import { resourcesHubSchema } from "@/lib/schema";
 import { BreadcrumbJsonLd } from "@/components/site/breadcrumb-json-ld";
 
 export const metadata = pageMetadata({
@@ -18,6 +20,7 @@ export default function ResourcesPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Guides & Resources", path: "/resources" }]} />
+      <JsonLd data={resourcesHubSchema(articles)} />
       <PageHero eyebrow="Guides & resources" title="Know before you record." text="Plain-language guides to recording an album or EP, preparing a choir, planning school and church projects, and mixing and mastering." image="vintageControlRoom" />
       <Section>
         <ul className="grid gap-6 md:grid-cols-2">

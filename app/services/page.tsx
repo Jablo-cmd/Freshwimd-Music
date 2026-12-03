@@ -6,6 +6,8 @@ import { ServiceCard } from "@/components/site/service-card";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal } from "@/components/site/reveal";
+import { JsonLd } from "@/components/site/json-ld";
+import { servicesHubSchema } from "@/lib/schema";
 import { BreadcrumbJsonLd } from "@/components/site/breadcrumb-json-ld";
 
 export const metadata = pageMetadata({
@@ -19,6 +21,7 @@ export default function ServicesPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Services", path: "/services" }]} />
+      <JsonLd data={servicesHubSchema()} />
       <PageHero
         eyebrow="Recording & production services"
         title="Record your music, your way."
