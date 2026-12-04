@@ -132,7 +132,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </li>
           ))}
         </ol>
-        <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted">Pricing is enquiry-based and depends on the nature, scope and requirements of your project. We will confirm a quotation before work begins.</p>
+        <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted">{service.slug === "single-song-recording" ? `Single songs start from ${site.pricing.singlesFrom}. The final price depends on what your song needs.` : "Pricing depends on the nature, scope and requirements of your project."} We will confirm a quotation before work begins.</p>
       </Section>
 
       {service.faqs && (

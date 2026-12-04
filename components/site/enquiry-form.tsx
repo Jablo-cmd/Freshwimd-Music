@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
@@ -20,6 +20,8 @@ type Errors = Partial<Record<"name" | "contact" | "message", string>>;
 export function EnquiryForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+  const canPost = Boolean(site.formEndpoint);
 
   function read(form: HTMLFormElement) {
     const d = new FormData(form);
@@ -66,11 +68,49 @@ export function EnquiryForm() {
     };
   }
 
+  async function sendDirect(e: React.MouseEvent<HTMLButtonElement>) {
+    const form = e.currentTarget.form!;
+    const v = read(form);
+    const errs = validate(v);
+    setErrors(errs);
+    if (Object.keys(errs).length) {
+      setStatus("Please fix the highlighted fields.");
+      form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
+      return;
+    }
+    if (new FormData(form).get("botcheck")) return; // honeypot: bots fill hidden fields
+    setSending(true);
+    setStatus("Sending your enquiry…");
+    try {
+      const res = await fetch(site.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...(site.formAccessKey && { access_key: site.formAccessKey }),
+          subject: `Website enquiry: ${v.service || "Fresh Wind Music"}`,
+          from_name: v.name,
+          name: v.name,
+          email: v.email,
+          phone: v.phone,
+          service: v.service,
+          message: v.message,
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setStatus("Thank you. Your enquiry has been sent and we will reply as soon as we can.");
+    } catch {
+      setStatus("Sorry, that did not send. Please use WhatsApp or email below instead.");
+    } finally {
+      setSending(false);
+    }
+  }
+
   const err = (id: string, msg?: string) => msg && <p id={`${id}-error`} className="mt-2 text-sm text-red-300">{msg}</p>;
 
   return (
     <form noValidate onSubmit={(e) => e.preventDefault()} className="space-y-6" aria-describedby="form-help">
-      <p id="form-help" className="text-sm text-muted">Fields marked * are required. Your details are only used to open a message to us — nothing is stored on this website.</p>
+      <p id="form-help" className="text-sm text-muted">Fields marked * are required. Your details are only used to send your enquiry to us — nothing is stored on this website.</p>
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={label}>Name *</label>
@@ -99,8 +139,10 @@ export function EnquiryForm() {
         <textarea id="message" name="message" rows={5} maxLength={1500} className={field} placeholder="Tell us about your project, music or the lessons you are interested in." aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
         {err("message", errors.message)}
       </div>
+      <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="flex flex-wrap gap-3">
-        <Button type="button" size="lg" onClick={submit("whatsapp")}><MessageCircle aria-hidden="true" /> Send via WhatsApp</Button>
+        {canPost && <Button type="button" size="lg" disabled={sending} onClick={sendDirect}><Send aria-hidden="true" /> {sending ? "Sending…" : "Send enquiry"}</Button>}
+        <Button type="button" size="lg" variant={canPost ? "outline" : "primary"} onClick={submit("whatsapp")}><MessageCircle aria-hidden="true" /> Send via WhatsApp</Button>
         <Button type="button" size="lg" variant="outline" onClick={submit("email")}><Mail aria-hidden="true" /> Send by email</Button>
       </div>
       <p role="status" aria-live="polite" className="min-h-5 text-sm text-amber">{status}</p>

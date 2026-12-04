@@ -14,6 +14,8 @@ import { ServiceIcon } from "@/components/site/service-icon";
 import { ArtistCard } from "@/components/site/artist-card";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { CtaBand } from "@/components/site/cta-band";
+import { JsonLd } from "@/components/site/json-ld";
+import { homeFaqs } from "@/content/faqs";
 import { EmptyState } from "@/components/site/empty-state";
 
 export const metadata = pageMetadata({
@@ -82,50 +84,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 3. What we record: albums & EPs first, then choirs, genres, singles */}
-      <Section tone="soft">
-        <Reveal><SectionHeading eyebrow="What we record" title="Albums and EPs, choirs and more" text="Full album and EP recording are our flagship projects. We are equally glad to record a choir, a worship team or a single song." /></Reveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {servicesInGroup("albums-eps").map((s, i) => (<Reveal key={s.slug} delay={i * 0.08}><ServiceCard service={s} /></Reveal>))}
-        </div>
-
-        <h3 className="display mt-20 text-3xl sm:text-4xl">Choir recording across South Africa</h3>
-        <p className="mt-4 max-w-3xl leading-relaxed text-muted">Our studio is in Johannesburg, and choirs from across South Africa are welcome. Record an album, an EP or selected songs.</p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {["school-choir-recording", "university-college-choir-recording", "church-choir-recording", "worship-team-recording"].map((slug) => {
-            const sv = getService(slug)!;
-            return (
-              <li key={slug}>
-                <Link href={sv.href} className="group flex h-full flex-col rounded-sm border border-line bg-ink p-6 transition-colors hover:border-amber/60">
-                  <ServiceIcon name={sv.icon} className="mb-4 size-6 text-amber" />
-                  <span className="display text-2xl group-hover:text-amber">{sv.title}</span>
-                  <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{sv.short}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mt-6"><Link href="/services/choir-recording-south-africa" className="inline-flex items-center gap-2 text-sm text-amber underline-offset-4 hover:underline">Choir recording in South Africa <ArrowRight className="size-4" aria-hidden="true" /></Link></p>
-
-        <h3 className="display mt-20 text-3xl sm:text-4xl">Every style welcome</h3>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {["gospel-recording-production", "jazz-recording-production", "single-song-recording", "mixing-mastering"].map((slug) => {
-            const sv = getService(slug)!;
-            return (
-              <li key={slug}>
-                <Link href={sv.href} className="group flex h-full flex-col rounded-sm border border-line bg-ink p-6 transition-colors hover:border-amber/60">
-                  <ServiceIcon name={sv.icon} className="mb-4 size-6 text-amber" />
-                  <span className="display text-2xl group-hover:text-amber">{sv.title}</span>
-                  <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{sv.short}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mt-10 text-sm text-muted">Only need one song recorded? That is always welcome. Pricing depends on the nature, scope and requirements of each project. <Link href="/services" className="text-amber underline underline-offset-4 hover:text-amber-soft">See all services</Link>, including music production, songwriting and artist development.</p>
-      </Section>
-
-      {/* 5. Artists */}
+      {/* 2b. Artists (moved up, straight after the introduction) */}
       <Section tone="soft">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal><SectionHeading eyebrow="Artists & Music" title="Gospel voices, worship you can hear" /></Reveal>
@@ -144,6 +103,47 @@ export default function HomePage() {
               A curated catalogue of gospel and worship artists — with their music and links — will appear here once each artist is confirmed.
             </EmptyState>
           )}
+        </div>
+      </Section>
+
+      {/* 3. What we record: compact */}
+      <Section tone="soft">
+        <Reveal><SectionHeading eyebrow="What we record" title="Albums and EPs, choirs and single songs" text="Full albums and EPs are our flagship projects. We are equally glad to record a choir, a worship team or one song." /></Reveal>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {servicesInGroup("albums-eps").map((s, i) => (<Reveal key={s.slug} delay={i * 0.08}><ServiceCard service={s} /></Reveal>))}
+        </div>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {["choir-recording-south-africa", "gospel-recording-production", "jazz-recording-production", "single-song-recording", "mixing-mastering", "music-production"].map((slug) => {
+            const sv = getService(slug)!;
+            return (
+              <li key={slug}>
+                <Link href={sv.href} className="group flex h-full items-start gap-4 rounded-sm border border-line bg-ink p-5 transition-colors hover:border-amber/60">
+                  <ServiceIcon name={sv.icon} className="mt-1 size-6 shrink-0 text-amber" />
+                  <span>
+                    <span className="display block text-xl group-hover:text-amber">{sv.title}</span>
+                    {slug === "single-song-recording" && <span className="mt-1 block text-sm text-amber">Singles from {site.pricing.singlesFrom}</span>}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-8 text-sm text-muted">Single songs start from <strong className="text-cream">{site.pricing.singlesFrom}</strong>; EPs, albums and choir projects are quoted to suit the scope. <Link href="/services" className="text-amber underline underline-offset-4 hover:text-amber-soft">See all services and pricing</Link>.</p>
+      </Section>
+
+      {/* 4. Inside the studio */}
+      <Section>
+        <div className="grid items-center gap-14 lg:grid-cols-2">
+          <Reveal className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line">
+            <SiteImage name="consoleWide" sizes="(min-width:1024px) 45vw, 100vw" />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <SectionHeading eyebrow="Inside the studio" title="A control room built for serious work." text="Take a look at the console, monitoring and outboard gear we record and mix on, or arrange a visit." />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/recommended-equipment" className={buttonVariants({ variant: "outline", size: "lg" })}>Gear &amp; equipment</Link>
+              <WhatsAppButton topic="bookCall" size="lg">Book a free 15-minute call</WhatsAppButton>
+            </div>
+          </Reveal>
         </div>
       </Section>
 
@@ -166,6 +166,15 @@ export default function HomePage() {
             </div>
           </Reveal>
         </div>
+      </Section>
+
+      {/* 7. FAQ */}
+      <Section tone="soft">
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
+        <Reveal><SectionHeading eyebrow="Questions" title="Before you book" /></Reveal>
+        <dl className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
+          {homeFaqs.map((f) => (<div key={f.q}><dt className="display text-2xl">{f.q}</dt><dd className="mt-2 leading-relaxed text-muted">{f.a}</dd></div>))}
+        </dl>
       </Section>
 
       {/* 9. Final CTA */}

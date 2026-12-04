@@ -45,8 +45,8 @@ export default function ServicesPage() {
 
       <Section>
         <div className="mx-auto max-w-3xl text-center">
-          <SectionHeading align="center" eyebrow="Pricing" title="Quotations based on your project" />
-          <p className="mt-6 leading-relaxed text-muted">We do not publish fixed prices because every project is different. Pricing depends on the nature, scope and requirements of the work — the number of songs, the size of the group, the amount of recording, editing and mixing involved, and the timeline. Message us on WhatsApp and we will provide a quotation. Recording takes place at our Johannesburg studio.</p>
+          <SectionHeading align="center" eyebrow="Pricing" title="Single songs from R7,500" />
+          <p className="mt-6 leading-relaxed text-muted">Single-song recording starts from R7,500 (South African rand). EPs, albums, choir projects and everything else are quoted individually because every project is different. Pricing depends on the nature, scope and requirements of the work — the number of songs, the size of the group, the amount of recording, editing and mixing involved, and the timeline. Message us on WhatsApp and we will provide a quotation. Recording takes place at our Johannesburg studio.</p>
         </div>
       </Section>
       <CtaBand topic="recordingProject" />

@@ -7,6 +7,8 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Removed Portfolio page: permanent move to Artists & Music
+  RewriteRule ^portfolio/?$ /artists/ [R=301,L]
   # Force HTTPS (enable once the SSL certificate is installed for the domain)
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
