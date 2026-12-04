@@ -12,15 +12,15 @@ export function LessonsCallout({ tone }: { tone?: "soft" }) {
         <div className="flex gap-5">
           <GraduationCap className="mt-1 size-8 shrink-0 text-amber" aria-hidden="true" />
           <div>
-            <h2 className="display text-3xl">We also teach music.</h2>
+            <h2 className="display text-3xl">Fancy learning to play an instrument? 🎹</h2>
             <p className="mt-2 max-w-2xl leading-relaxed text-muted">
-              Fresh Wind Music offers piano, keyboard, music theory and music production lessons for beginners and developing musicians.
-              {site.pianoNuggetsUrl && " Learn piano online with our Piano Nuggets lessons too."}
+              Piano, keyboard, music theory and music production, for beginners and developing musicians. Your first note starts here.
+              {site.pianoNuggetsUrl && " Piano fans, ours is Piano Nuggets."}
             </p>
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
-          <Link href="/music-lessons" className={buttonVariants({ variant: "primary" })}>Explore music lessons</Link>
+          <Link href="/music-lessons" className={buttonVariants({ variant: "primary" })}>Explore here</Link>
           {site.pianoNuggetsUrl && (
             <a href={site.pianoNuggetsUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>
               Piano Nuggets <ExternalLink className="size-4" aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
