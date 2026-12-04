@@ -20,6 +20,7 @@ export const whatsappMessages = {
   artistDevelopment: "Hello Fresh Wind Music, I would like to discuss artist development.",
   lessons: "Hello Fresh Wind Music, I would like to enquire about piano, keyboard or music production lessons.",
   lessonsGeneral: "Hello Fresh Wind Music, I would like to enquire about music lessons.",
+  bookCall: "Hello Fresh Wind Music, I would like to book a free 15-minute call to discuss my project.",
   featured: "Hello Fresh Wind Music, I would like to discuss a project and being featured on your website.",
 } as const;
 

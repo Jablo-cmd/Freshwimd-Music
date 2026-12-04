@@ -21,11 +21,12 @@ export function SiteFooter() {
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
             A Johannesburg-based music production, audio engineering, songwriting, artist development and music education business.
           </p>
-          {site.socials.length > 0 && (
+          {(site.socials.length > 0 || site.googleBusinessUrl) && (
             <ul className="mt-5 flex gap-4 text-sm">
               {site.socials.map((s) => (
                 <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{s.label}</a></li>
               ))}
+              {site.googleBusinessUrl && <li><a href={site.googleBusinessUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>Google reviews<span className="sr-only"> (opens in a new tab)</span></a></li>}
             </ul>
           )}
         </div>

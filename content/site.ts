@@ -21,6 +21,16 @@ export const site = {
     countryCode: "ZA",
   },
   /** Only add profiles that genuinely exist: { label: "Instagram", href: "https://…" } */
+  /** Starting prices in South African rand. */
+  pricing: { singlesFrom: "R7,500", singlesFromAmount: 7500, currency: "ZAR" },
+  /** Google Business Profile link (https://g.page/... or the Maps "Share" link). Leave empty until supplied. */
+  googleBusinessUrl: "https://share.google/0lofwT14VYInuciSj",
+  /**
+   * Enquiry-form endpoint (e.g. https://api.web3forms.com/submit or a Formspree URL). Set NEXT_PUBLIC_FORM_ENDPOINT,
+   * plus NEXT_PUBLIC_FORM_ACCESS_KEY for Web3Forms. When empty the form falls back to WhatsApp / email.
+   */
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
+  formAccessKey: process.env.NEXT_PUBLIC_FORM_ACCESS_KEY || "",
   socials: [] as { label: string; href: string }[],
 } as const;
 

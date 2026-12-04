@@ -558,7 +558,7 @@ export const services: Service[] = [
     group: "singles-mixing",
     icon: "mic",
     image: "liveRoomInstruments",
-    short: "Only need one song recorded? You are welcome. Single songs, demos, vocals and instruments, recorded in Johannesburg.",
+    short: "Only need one song recorded? You are welcome. Single songs from R7,500, with demos, vocals and instruments, recorded in Johannesburg.",
     intro: [
       "Not every project is an album, and it does not need to be. If you have one song to record — a single, a demo, a vocal for a track — Fresh Wind Music welcomes you.",
       "A single is often how artists begin. When you are ready, the recordings you make can lead into an EP or a full album.",
@@ -600,7 +600,7 @@ export const services: Service[] = [
       { q: "Can I record vocals for a track made elsewhere?", a: "Yes. Tell us what you have and what you need and we will plan the session." },
       { q: "Can I record a demo?", a: "Yes. Demos are a good way to hear your song and share it with others, and can be developed into a full production later." },
       { q: "Can you mix and master my single?", a: "Yes. If you want the song finished for release, mixing and mastering can be part of the project." },
-      { q: "How much does recording one song cost?", a: "Pricing is enquiry-based and depends on what the song needs. We provide a quotation once we understand your project." },
+      { q: "How much does recording one song cost?", a: "Single songs start from R7,500. The final price depends on what the song needs, and we confirm a quotation once we understand your project." },
     ],
     topic: "single",
     href: "/services/single-song-recording",

@@ -8,6 +8,7 @@ import type { Artist, Track } from "@/content/types";
  * Only confirmed facts: no coordinates, opening hours, ratings, reviews, prices or social profiles.
  */
 export function localBusinessSchema() {
+  const sameAs = [...site.socials.map((s) => s.href), ...(site.googleBusinessUrl ? [site.googleBusinessUrl] : [])];
   const business = {
     "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
     slogan: site.tagline,
@@ -31,9 +32,9 @@ export function localBusinessSchema() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Fresh Wind Music services",
-      itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, url: absUrl(s.href) } })),
+      itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, url: absUrl(s.href) }, ...(s.slug === "single-song-recording" && { priceSpecification: { "@type": "PriceSpecification", minPrice: site.pricing.singlesFromAmount, priceCurrency: site.pricing.currency } }) })),
     },
-    ...(site.socials.length > 0 && { sameAs: site.socials.map((s) => s.href) }),
+    ...(sameAs.length > 0 && { sameAs }),
     contactPoint: [{ "@type": "ContactPoint", telephone: site.phone.e164, email: site.email, contactType: "customer service", areaServed: "ZA" }],
   };
   const website = {

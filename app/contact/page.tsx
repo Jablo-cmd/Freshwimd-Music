@@ -54,7 +54,7 @@ export default function ContactPage() {
               <li className={row}><MessageCircle className="mt-1 size-5 shrink-0 text-amber" aria-hidden="true" /><div><p className="eyebrow mb-1">WhatsApp</p><a href={whatsappFor("general")} target="_blank" rel="noopener noreferrer" className={link}>{site.phone.display}<span className="sr-only"> (opens WhatsApp in a new tab)</span></a></div></li>
               <li className={row}><Phone className="mt-1 size-5 shrink-0 text-amber" aria-hidden="true" /><div><p className="eyebrow mb-1">Telephone</p><a href={site.phone.href} className={link}>{site.phone.display}</a></div></li>
               <li className={row}><Mail className="mt-1 size-5 shrink-0 text-amber" aria-hidden="true" /><div><p className="eyebrow mb-1">Email</p><a href={`mailto:${site.email}`} className={`${link} break-all`}>{site.email}</a></div></li>
-              <li className={row}><MapPin className="mt-1 size-5 shrink-0 text-amber" aria-hidden="true" /><div><p className="eyebrow mb-1">Address</p><address className="not-italic text-cream">{site.address.street}<br />{site.address.suburb}<br />{site.address.city}, {site.address.postalCode}</address><a href={mapsLink} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-amber hover:underline">Get directions<span className="sr-only"> to {fullAddress} (opens in a new tab)</span></a></div></li>
+              <li className={row}><MapPin className="mt-1 size-5 shrink-0 text-amber" aria-hidden="true" /><div><p className="eyebrow mb-1">Address</p><address className="not-italic text-cream">{site.address.street}<br />{site.address.suburb}<br />{site.address.city}, {site.address.postalCode}</address><a href={mapsLink} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-amber hover:underline">Get directions<span className="sr-only"> to {fullAddress} (opens in a new tab)</span></a>{site.googleBusinessUrl && <> · <a href={site.googleBusinessUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-amber hover:underline">See our Google reviews<span className="sr-only"> (opens in a new tab)</span></a></>}</div></li>
               <li className={row}><Clock className="mt-1 size-5 shrink-0 text-amber" aria-hidden="true" /><div><p className="eyebrow mb-1">Visits</p><p className="text-muted">Our studio is in Johannesburg, and artists, choirs, churches and schools from across South Africa are welcome to enquire. Please get in touch before visiting so we can arrange a time.</p></div></li>
             </ul>
             <div className="mt-12">
@@ -64,7 +64,7 @@ export default function ContactPage() {
                   <li key={q.topic}><a href={whatsappFor(q.topic)} target="_blank" rel="noopener noreferrer" title={whatsappMessages[q.topic]} className={buttonVariants({ variant: "outline", size: "sm" })}>{q.label}<span className="sr-only"> (opens WhatsApp in a new tab)</span></a></li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm leading-relaxed text-muted">Pricing is enquiry-based. It depends on the nature, scope and requirements of each project, so we provide a quotation once we understand what you need.</p>
+              <p className="mt-6 text-sm leading-relaxed text-muted">Single songs start from {site.pricing.singlesFrom}. Everything else is quoted to suit the nature, scope and requirements of the project once we understand what you need.</p>
             </div>
           </div>
           <div>
