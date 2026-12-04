@@ -61,7 +61,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={whatsappFor("general")} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "sm" }), "hidden sm:inline-flex")}>
+          <a href={whatsappFor("general")} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "whatsapp", size: "sm" }), "hidden sm:inline-flex")}>
             <MessageCircle aria-hidden="true" /> WhatsApp Us<span className="sr-only"> (opens in a new tab)</span>
           </a>
           <Sheet open={open} onOpenChange={setOpen}>
@@ -89,7 +89,7 @@ export function SiteHeader() {
                 </ul>
               </nav>
               <div className="mt-6 grid gap-3">
-                <a href={whatsappFor("general")} target="_blank" rel="noopener noreferrer" className={buttonVariants({ size: "lg" })}>
+                <a href={whatsappFor("general")} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "whatsapp", size: "lg" })}>
                   <MessageCircle aria-hidden="true" /> WhatsApp Us<span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <a href={site.phone.href} className={buttonVariants({ variant: "outline", size: "lg" })}>

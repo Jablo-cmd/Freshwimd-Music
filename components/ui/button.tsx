@@ -11,6 +11,7 @@ const buttonVariants = cva(
         primary: "bg-amber text-ink hover:bg-amber-soft",
         outline: "border border-cream/30 text-cream hover:border-amber hover:text-amber",
         ghost: "text-cream hover:text-amber",
+        whatsapp: "bg-whatsapp text-ink hover:bg-whatsapp-soft",
         dark: "bg-surface text-cream hover:bg-line",
       },
       size: {
