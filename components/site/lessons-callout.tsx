@@ -20,7 +20,7 @@ export function LessonsCallout({ tone }: { tone?: "soft" }) {
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
-          <Link href="/music-lessons" className={buttonVariants({ variant: "primary" })}>Explore here</Link>
+          <Link href="/music-lessons" className={buttonVariants({ variant: "primary" })}>Click here</Link>
           {site.pianoNuggetsUrl && (
             <a href={site.pianoNuggetsUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>
               Piano Nuggets <ExternalLink className="size-4" aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
