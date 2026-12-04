@@ -142,7 +142,7 @@ export function EnquiryForm() {
       <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="flex flex-wrap gap-3">
         {canPost && <Button type="button" size="lg" disabled={sending} onClick={sendDirect}><Send aria-hidden="true" /> {sending ? "Sending…" : "Send enquiry"}</Button>}
-        <Button type="button" size="lg" variant={canPost ? "outline" : "primary"} onClick={submit("whatsapp")}><MessageCircle aria-hidden="true" /> Send via WhatsApp</Button>
+        <Button type="button" size="lg" variant="whatsapp" onClick={submit("whatsapp")}><MessageCircle aria-hidden="true" /> Send via WhatsApp</Button>
         <Button type="button" size="lg" variant="outline" onClick={submit("email")}><Mail aria-hidden="true" /> Send by email</Button>
       </div>
       <p role="status" aria-live="polite" className="min-h-5 text-sm text-amber">{status}</p>

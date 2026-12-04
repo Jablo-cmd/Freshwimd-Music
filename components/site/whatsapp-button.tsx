@@ -14,13 +14,13 @@ interface Props extends VariantProps<typeof buttonVariants> {
 }
 
 /** An <a> that opens WhatsApp with a prefilled message to the confirmed business number. */
-export function WhatsAppButton({ topic = "general", message, children = "Enquire on WhatsApp", variant, size, className, icon = true }: Props) {
+export function WhatsAppButton({ topic = "general", message, children = "Enquire on WhatsApp", size, className, icon = true }: Props) {
   return (
     <a
       href={message ? whatsappUrl(message) : whatsappFor(topic)}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={cn(buttonVariants({ variant: "whatsapp", size }), className)}
     >
       {icon && <MessageCircle aria-hidden="true" />}
       {children}
