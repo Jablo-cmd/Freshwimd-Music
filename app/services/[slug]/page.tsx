@@ -12,6 +12,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { Section, SectionHeading } from "@/components/site/section";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { CtaBand } from "@/components/site/cta-band";
+import { LessonsCallout } from "@/components/site/lessons-callout";
 import { JsonLd } from "@/components/site/json-ld";
 import { RichText } from "@/components/site/rich-text";
 import { ServiceIcon } from "@/components/site/service-icon";
@@ -176,6 +177,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Section>
       )}
 
+      {service.slug !== "music-education" && <LessonsCallout />}
       <CtaBand topic={service.topic} title="Ready to start your project?" text="Message us on WhatsApp with a few details about your project and we will take it from there." label="Enquire on WhatsApp" />
     </>
   );

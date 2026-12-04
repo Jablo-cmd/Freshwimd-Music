@@ -6,6 +6,7 @@ import { ArtistListenCard } from "@/components/site/artist-listen-card";
 import { EmptyState } from "@/components/site/empty-state";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { CtaBand } from "@/components/site/cta-band";
+import { LessonsCallout } from "@/components/site/lessons-callout";
 import { BreadcrumbJsonLd } from "@/components/site/breadcrumb-json-ld";
 import { JsonLd } from "@/components/site/json-ld";
 import { artistsSchema } from "@/lib/schema";
@@ -36,6 +37,7 @@ export default function ArtistsPage() {
         )}
         <p className="mt-12 text-xs leading-relaxed text-muted">Music plays from the artists&apos; official uploads. Featuring an artist does not imply a signing or a production credit.</p>
       </Section>
+      <LessonsCallout />
       <CtaBand topic="featured" title="Have music to share?" text="Talk to us on WhatsApp about your project, your music and being featured." label="Start a Conversation on WhatsApp" />
     </>
   );

@@ -21,6 +21,8 @@ export const site = {
     countryCode: "ZA",
   },
   /** Only add profiles that genuinely exist: { label: "Instagram", href: "https://…" } */
+  /** Piano Nuggets website. Leave empty until supplied; the link is hidden while empty. */
+  pianoNuggetsUrl: "",
   /** Starting prices in South African rand. */
   pricing: { singlesFrom: "R7,500", singlesFromAmount: 7500, currency: "ZAR" },
   /** Google Business Profile link (https://g.page/... or the Maps "Share" link). Leave empty until supplied. */

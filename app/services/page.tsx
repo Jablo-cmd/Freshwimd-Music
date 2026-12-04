@@ -5,6 +5,7 @@ import { Section, SectionHeading } from "@/components/site/section";
 import { ServiceCard } from "@/components/site/service-card";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { CtaBand } from "@/components/site/cta-band";
+import { LessonsCallout } from "@/components/site/lessons-callout";
 import { Reveal } from "@/components/site/reveal";
 import { BreadcrumbJsonLd } from "@/components/site/breadcrumb-json-ld";
 
@@ -49,6 +50,7 @@ export default function ServicesPage() {
           <p className="mt-6 leading-relaxed text-muted">Single-song recording starts from R7,500 (South African rand). EPs, albums, choir projects and everything else are quoted individually because every project is different. Pricing depends on the nature, scope and requirements of the work — the number of songs, the size of the group, the amount of recording, editing and mixing involved, and the timeline. Message us on WhatsApp and we will provide a quotation. Recording takes place at our Johannesburg studio.</p>
         </div>
       </Section>
+      <LessonsCallout tone="soft" />
       <CtaBand topic="recordingProject" />
     </>
   );
