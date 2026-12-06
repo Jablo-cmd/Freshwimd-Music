@@ -3,7 +3,7 @@
 Premium website for **Fresh Wind Music**, a Johannesburg music production, audio engineering, songwriting,
 artist development and music education business. Current production domain: <https://freshwindmusic.aurisnexus.co.za> (a standalone domain may follow; see `docs/DOMAIN_SWITCH.md`).
 
-Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui-style components (Radix) · Framer Motion · Lucide.
+Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui-style components (Radix) · Lucide.
 No backend or database is required; content is typed local data (see `docs/CONTENT_GUIDE.md`).
 
 ## Run locally

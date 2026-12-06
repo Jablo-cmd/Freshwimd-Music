@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-ZA" className={`${display.variable} ${sans.variable}`}>
       <body className="min-h-screen antialiased">
         {/* Reveal animations start at opacity 0; make sure content is never hidden without JavaScript. */}
-        <noscript><style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style></noscript>
+        <noscript><style>{`.reveal{opacity:1!important;transform:none!important}`}</style></noscript>
         <a href="#main" className="sr-only z-[100] bg-amber px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
         <MediaProvider>
           <SiteHeader />
