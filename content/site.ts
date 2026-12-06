@@ -9,8 +9,8 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://freshwindmusic.aurisnexus.co.za").replace(/\/$/, ""),
   description:
     "Fresh Wind Music is a recording and music production studio in Johannesburg, South Africa, recording albums, EPs, choirs and single songs for artists, churches, schools and universities, and teaching music.",
-  phone: { display: "063 122 6552", href: "tel:+27631226552", e164: "+27631226552" },
-  whatsappNumber: "27631226552",
+  phone: { display: "073 580 1740", href: "tel:+27735801740", e164: "+27735801740" },
+  whatsappNumber: "27735801740",
   email: "freshwindmusic@aurisnexus.co.za",
   address: {
     street: "60 Goud St",

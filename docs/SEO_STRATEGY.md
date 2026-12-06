@@ -67,7 +67,7 @@ Podcast and advert pages drafted earlier were dropped: outside the brief's tiers
 6. Whether physical CD/duplication or distribution help is offered (not claimed anywhere).
 
 ## 6. Google Business Profile and listings (recommended — requires owner access)
-- Claim/verify a profile for 60 Goud St, City and Suburban, Johannesburg, 2094. Keep name, address and phone **exactly** as on the website (063 122 6552, WhatsApp).
+- Claim/verify a profile for 60 Goud St, City and Suburban, Johannesburg, 2094. Keep name, address and phone **exactly** as on the website (073 580 1740, WhatsApp).
 - Category: choose the closest available "Recording studio"; add services (album recording, EP recording, choir recording, mixing and mastering, music lessons).
 - Description in plain language (studio in Johannesburg; albums, EPs, choirs, single songs; clients welcome from across South Africa).
 - Add real photographs (the control-room photos), the website link and the WhatsApp number. Post updates when new releases are published.
