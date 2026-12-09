@@ -8,3 +8,7 @@ next-env.d.ts
 .vercel
 .DS_Store
 *.zip
+# Client-specific documents (pricing, client names) stay out of the repo
+documents/output/
+documents/quote-*.json
+documents/invoice-*.json

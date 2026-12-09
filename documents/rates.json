@@ -1,0 +1,12 @@
+{
+  "vocalist_per_song": 500,
+  "musician_per_song": 750,
+  "mixing_per_song": 2500,
+  "mastering_per_song": 750,
+  "studio_per_hour": 450,
+  "studio_full_day": 3500,
+  "studio_full_day_normal": 4500,
+  "rehearsal_per_person": 250,
+  "preproduction": 3500,
+  "sound_engineer_day": 1500
+}
