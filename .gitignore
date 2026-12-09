@@ -12,3 +12,4 @@ next-env.d.ts
 documents/output/
 documents/quote-*.json
 documents/invoice-*.json
+documents/bank.local.json

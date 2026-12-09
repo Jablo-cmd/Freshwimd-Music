@@ -28,10 +28,10 @@ for s in doc["sections"]:
 pct = doc.get("deposit_percent", 0)
 deposit = round(total * pct / 100, 2); balance = total - deposit
 is_quote = doc["type"].upper() == "QUOTATION"
-b = biz["bank"]
+b = {**biz["bank"], **(json.loads((HERE / "bank.local.json").read_text()) if (HERE / "bank.local.json").exists() else {})}
 bank = "".join(f"<div><span>{k}</span>{e(v)}</div>" for k, v in [
     ("Account name", b["account_name"]), ("Bank", b["bank"]), ("Account no.", b["account_number"]),
-    ("Branch code", b["branch_code"]), ("Account type", b["account_type"]), ("Reference", doc["number"])])
+    ("Branch code", b["branch_code"]), ("Account type", b["account_type"]), ("Reference", doc["number"])] if v)
 notes = "".join(f"<li>{e(n)}</li>" for n in doc.get("notes", []))
 client_lines = "".join(f"<div>{e(l)}</div>" for l in doc["client"].get("lines", []))
 validity = f'<div><span>Valid until</span>{e(doc["valid_until"])}</div>' if is_quote else \

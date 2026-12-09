@@ -8,9 +8,9 @@
   "vat_registered": false,
   "bank": {
     "account_name": "Auris Nexus Technologies",
-    "bank": "TO BE SUPPLIED",
-    "account_number": "TO BE SUPPLIED",
-    "branch_code": "TO BE SUPPLIED",
-    "account_type": "TO BE SUPPLIED"
+    "bank": "",
+    "account_number": "",
+    "branch_code": "",
+    "account_type": ""
   }
 }
