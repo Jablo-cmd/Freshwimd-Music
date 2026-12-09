@@ -16,8 +16,11 @@ money = lambda v: ("-" if v < 0 else "") + "R" + f"{abs(v):,.0f}".replace(",", "
 
 rows, total = "", 0
 for s in doc["sections"]:
+    items = [i for i in s["items"] if i["q"]]   # lines with qty 0 are left off the document
+    if not items:
+        continue
     rows += f'<tr class="sec"><td colspan="4">{e(s["title"])}</td></tr>'
-    for i in s["items"]:
+    for i in items:
         amt = i["q"] * i["r"]; total += amt
         cls = ' class="disc"' if i.get("discount") else ""
         qty = "" if i.get("discount") else f'{i["q"]:g}'
@@ -28,6 +31,13 @@ for s in doc["sections"]:
 pct = doc.get("deposit_percent", 0)
 deposit = round(total * pct / 100, 2); balance = total - deposit
 is_quote = doc["type"].upper() == "QUOTATION"
+if is_quote:
+    extra = (f'<div class="dep"><span>{pct}% deposit to confirm booking</span><span>{money(deposit)}</span></div>'
+             f'<div><span>Balance on delivery</span><span>{money(balance)}</span></div>')
+else:
+    paid = doc.get("deposit_paid", 0)
+    extra = (f'<div><span>Less: deposit paid</span><span>-{money(paid)}</span></div>' if paid else "") + \
+            f'<div class="dep"><span>BALANCE DUE</span><span>{money(total - paid)}</span></div>'
 b = {**biz["bank"], **(json.loads((HERE / "bank.local.json").read_text()) if (HERE / "bank.local.json").exists() else {})}
 bank = "".join(f"<div><span>{k}</span>{e(v)}</div>" for k, v in [
     ("Account name", b["account_name"]), ("Bank", b["bank"]), ("Account no.", b["account_number"]),
@@ -86,12 +96,16 @@ ul{{padding-left:4mm;color:#555a63}} li{{margin-bottom:1mm}}
 <div class="totals"><div><span>Subtotal</span><span>{money(total)}</span></div>
 <div><span>VAT</span><span>Not VAT registered</span></div>
 <div class="t"><span>TOTAL</span><b>{money(total)}</b></div>
-<div class="dep"><span>{pct}% deposit to confirm booking</span><span>{money(deposit)}</span></div>
-<div><span>Balance on delivery</span><span>{money(balance)}</span></div></div>
+{extra}</div>
 <div class="cols"><div class="bank"><div class="lbl">Payment details</div>{bank}</div>
 <div><div class="lbl">Terms &amp; notes</div><ul>{notes}</ul></div></div></div>
 <div class="foot"><div class="fn">{e(biz["name"])}</div><div class="fs">A subsidiary of {e(biz["subsidiary_of"])}</div><div class="fw">{e(biz["website"])} &nbsp;·&nbsp; Thank you for choosing us</div></div>
 </body></html>"""
+
+if not is_quote:  # invoices: blue and white
+    for old, new in {"#101216": "#12408c", "#5f8f82": "#2f6fd6", "#7fb0a1": "#bcd4ff", "#2f6b5a": "#12408c",
+                     "#f4f0e8": "#ffffff", "#a1a4aa": "#c3d5f5", "#c9c5bb": "#dbe6fb"}.items():
+        page = page.replace(old, new)
 
 out = HERE / "output" / f"{doc['number']}-{doc['client']['name'].replace(' ','-')}"
 out.with_suffix(".html").write_text(page)

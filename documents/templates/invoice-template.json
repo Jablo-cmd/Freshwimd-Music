@@ -1,0 +1,103 @@
+{
+  "type": "INVOICE",
+  "number": "FWM-2026-XXXX",
+  "date": "DD Month YYYY",
+  "due_date": "DD Month YYYY",
+  "deposit_paid": 0,
+  "quote_ref": "FWM-2026-XXXX",
+  "client": {
+    "name": "Client Name",
+    "lines": [
+      "Client email / phone"
+    ]
+  },
+  "project": "Project title",
+  "sections": [
+    {
+      "title": "Pre-production & rehearsals",
+      "items": [
+        {
+          "d": "Music pre-production",
+          "n": "",
+          "q": 1,
+          "r": 3500
+        },
+        {
+          "d": "Rehearsals",
+          "n": "R250 per person, per rehearsal",
+          "q": 0,
+          "r": 250
+        }
+      ]
+    },
+    {
+      "title": "Recording",
+      "items": [
+        {
+          "d": "Vocalists",
+          "n": "R500 per vocalist, per song",
+          "q": 0,
+          "r": 500
+        },
+        {
+          "d": "Musicians",
+          "n": "R750 per musician, per song",
+          "q": 0,
+          "r": 750
+        },
+        {
+          "d": "Live sound engineer",
+          "n": "Per day",
+          "q": 1,
+          "r": 1500
+        }
+      ]
+    },
+    {
+      "title": "Studio",
+      "items": [
+        {
+          "d": "Studio time, hourly",
+          "n": "R450 per hour",
+          "q": 0,
+          "r": 450
+        },
+        {
+          "d": "Studio, full day (10 hours)",
+          "n": "Standard rate",
+          "q": 1,
+          "r": 4500
+        },
+        {
+          "d": "Full-day studio discount",
+          "n": "Special rate applied",
+          "q": 1,
+          "r": -1000,
+          "discount": true
+        }
+      ]
+    },
+    {
+      "title": "Post-production",
+      "items": [
+        {
+          "d": "Mixing",
+          "n": "R2,500 per song",
+          "q": 0,
+          "r": 2500
+        },
+        {
+          "d": "Mastering",
+          "n": "R750 per song",
+          "q": 0,
+          "r": 750
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Payment is due by the due date shown above.",
+    "Please use the invoice number as your payment reference.",
+    "Final masters are released on receipt of full payment."
+  ]
+}
