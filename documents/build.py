@@ -78,7 +78,7 @@ ul{{padding-left:4mm;color:#555a63}} li{{margin-bottom:1mm}}
 <div class="band"><img src="data:image/png;base64,{logo}"><div class="brand"><h1>Fresh <em>Wind</em></h1><p>Music &nbsp;·&nbsp; {e(biz["tagline"])}</p></div>
 <div class="doc"><h2>{e(doc["type"])}</h2><p>No. {e(doc["number"])}</p></div></div>
 <div class="wrap">
-<div class="meta"><div>{"<br>".join(e(a) for a in biz["address"])}<br>{e(biz["phone"])} · {e(biz["email"])}</div>
+<div class="meta"><div>{"<br>".join(e(a) for a in biz["address"])}<br>{e(biz["phone"])} &nbsp;/&nbsp; {e(biz["phone2"])}<br>{e(biz["email"])}</div>
 <div class="r"><div><span>Date</span>{e(doc["date"])}</div>{validity}</div></div>
 <div class="parties"><div><div class="lbl">Prepared for</div><b>{e(doc["client"]["name"])}</b>{client_lines}</div>
 <div><div class="lbl">Project</div>{e(doc["project"])}</div></div>
