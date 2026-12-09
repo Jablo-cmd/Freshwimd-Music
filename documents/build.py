@@ -44,7 +44,7 @@ body{{font:8.6pt/1.3 'Helvetica Neue',Arial,sans-serif;color:#1a1d22;width:210mm
 .band{{background:#101216;color:#f4f0e8;padding:6mm 14mm 5mm;display:flex;align-items:center;gap:7mm;border-bottom:1.2mm solid #5f8f82}}
 .band img{{height:16mm}}
 .brand{{flex:1}}
-.brand h1{{font:400 21pt Georgia,'Times New Roman',serif;letter-spacing:.28em;text-transform:uppercase}}
+.brand h1{{white-space:nowrap;font:400 16pt Georgia,'Times New Roman',serif;letter-spacing:.2em;text-transform:uppercase}}
 .brand h1 em{{font-style:normal;color:#7fb0a1}}
 .brand p{{font-size:7.5pt;letter-spacing:.32em;text-transform:uppercase;color:#a1a4aa;margin-top:1.5mm}}
 .doc{{text-align:right}}
@@ -75,7 +75,7 @@ ul{{padding-left:4mm;color:#555a63}} li{{margin-bottom:1mm}}
 .foot{{position:absolute;bottom:0;left:0;right:0;background:#101216;color:#a1a4aa;text-align:center;font-size:7.5pt;letter-spacing:.14em;padding:4mm 14mm;border-top:1mm solid #5f8f82}}
 .foot .fn{{color:#f4f0e8;font:400 10pt Georgia,serif;letter-spacing:.28em;text-transform:uppercase}} .foot .fs{{color:#7fb0a1;margin:1mm 0 1.5mm;letter-spacing:.12em;font-size:8pt}}
 </style></head><body>
-<div class="band"><img src="data:image/png;base64,{logo}"><div class="brand"><h1>Fresh <em>Wind</em></h1><p>Music &nbsp;·&nbsp; {e(biz["tagline"])}</p></div>
+<div class="band"><img src="data:image/png;base64,{logo}"><div class="brand"><h1>Fresh <em>Wind</em> Music</h1><p>{e(biz["tagline"])}</p></div>
 <div class="doc"><h2>{e(doc["type"])}</h2><p>No. {e(doc["number"])}</p></div></div>
 <div class="wrap">
 <div class="meta"><div>{"<br>".join(e(a) for a in biz["address"])}<br>{e(biz["phone"])} &nbsp;/&nbsp; {e(biz["phone2"])}<br>{e(biz["email"])}</div>
