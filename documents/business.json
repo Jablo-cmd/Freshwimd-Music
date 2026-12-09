@@ -1,7 +1,10 @@
 {
   "name": "Fresh Wind Music",
   "tagline": "Create / Record / Produce",
-  "address": ["60 Goud St, City and Suburban", "Johannesburg, 2094, South Africa"],
+  "address": [
+    "60 Goud St, City and Suburban",
+    "Johannesburg, 2094, South Africa"
+  ],
   "phone": "073 580 1740",
   "email": "freshwindmusic@aurisnexus.co.za",
   "website": "freshwindmusic.aurisnexus.co.za",
@@ -12,5 +15,6 @@
     "account_number": "",
     "branch_code": "",
     "account_type": ""
-  }
+  },
+  "subsidiary_of": "Auris Nexus Technologies"
 }

@@ -73,7 +73,7 @@ tr.disc td{{color:#2f6b5a}}
 .bank div{{padding:.5mm 0}}
 ul{{padding-left:4mm;color:#555a63}} li{{margin-bottom:1mm}}
 .foot{{position:absolute;bottom:0;left:0;right:0;background:#101216;color:#a1a4aa;text-align:center;font-size:7.5pt;letter-spacing:.14em;padding:4mm 14mm;border-top:1mm solid #5f8f82}}
-.foot b{{color:#f4f0e8;font-weight:400}}
+.foot .fn{{color:#f4f0e8;font:400 10pt Georgia,serif;letter-spacing:.28em;}} .foot .fs{{color:#7fb0a1;margin:1mm 0 1.5mm;letter-spacing:.12em;font-size:8pt}}
 </style></head><body>
 <div class="band"><img src="data:image/png;base64,{logo}"><div class="brand"><h1>Fresh <em>Wind</em></h1><p>Music &nbsp;·&nbsp; {e(biz["tagline"])}</p></div>
 <div class="doc"><h2>{e(doc["type"])}</h2><p>No. {e(doc["number"])}</p></div></div>
@@ -90,7 +90,7 @@ ul{{padding-left:4mm;color:#555a63}} li{{margin-bottom:1mm}}
 <div><span>Balance on delivery</span><span>{money(balance)}</span></div></div>
 <div class="cols"><div class="bank"><div class="lbl">Payment details</div>{bank}</div>
 <div><div class="lbl">Terms &amp; notes</div><ul>{notes}</ul></div></div></div>
-<div class="foot"><b>{e(biz["name"])}</b> &nbsp;·&nbsp; {e(biz["website"])} &nbsp;·&nbsp; Thank you for choosing us</div>
+<div class="foot"><div class="fn">{e(biz["name"])}</div><div class="fs">A subsidiary of {e(biz["subsidiary_of"])}</div><div class="fw">{e(biz["website"])} &nbsp;·&nbsp; Thank you for choosing us</div></div>
 </body></html>"""
 
 out = HERE / "output" / f"{doc['number']}-{doc['client']['name'].replace(' ','-')}"
